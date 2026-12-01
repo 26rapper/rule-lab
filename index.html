@@ -6,7 +6,7 @@
 <title>규칙 연구실 — Rule Lab</title>
 <meta name="description" content="새 매매 규칙을 찾는 과정을 그대로 보여 주는 기록">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f2ef">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="규칙 연구실 — Rule Lab">
 <meta property="og:description" content="새 매매 규칙을 찾는 과정을 그대로 보여 주는 기록">
@@ -16,9 +16,10 @@
    글과 숫자는 옆의 자료 파일 여섯 개에서 읽는다. 이 파일에는 자료의 글을 적어 두지 않는다.
    바깥 글꼴 · 바깥 스크립트 · 바깥 요청은 없다. 색은 아래 :root 한 곳에서 정한다(밝은 바탕이 기본 · 기기 설정과 상관없이 늘 이 색 · 어두운 바탕은 맨 아래 단추로만).
    상태 색 다섯: 완료 초록 · 진행 중 파랑 · 주의와 확인 기다림 주황 · 오류 빨강 · 기다림과 시작 전 회색. 포인트 색은 누를 수 있는 것에만 쓴다. 3판에서 덧붙인 스타일은 맨 아래 '3판' 묶음에 있다. */
-:root{--bg:#f3f2ef;--card:#ffffff;--ink:#22262a;--mute:#5b6168;--line:#e4e2dd;--a:#17694d;--done:#1a7046;--run:#1f5fbf;--warn:#8a5a00;--err:#b3261e;--wait:#5b6168;--wi:#c98a12;--s1:#c9cdd1;--s2:#8b96a0;--s3:#36424d;
-  --n1:color-mix(in srgb,var(--mute) 72%,var(--card));--n2:color-mix(in srgb,var(--mute) 42%,var(--card));--n3:color-mix(in srgb,var(--mute) 20%,var(--card));--soft:#f6f5f2;--r:12px;color-scheme:light}
-:root[data-bg="dark"]{--bg:#15171a;--card:#1d2024;--ink:#ecebe7;--mute:#b3b0a9;--line:#31353b;--a:#7fcfae;--done:#7fd3a2;--run:#8fbaf7;--warn:#f0b65c;--err:#f48a82;--wait:#b3b0a9;--wi:#f0b65c;--s1:#4b535b;--s2:#8f9aa5;--s3:#e1e6ea;--soft:#24282d;color-scheme:dark}
+:root{--bg:#ffffff;--card:#ffffff;--ink:#121417;--mute:#4a525b;--line:#e4e8ec;--a:#121417;--done:#121417;--run:#0b6e69;--warn:#a14a00;--err:#a14a00;--wait:#5a626b;--wi:#a14a00;--s1:#dfe4e9;--s2:#9aa3ac;--s3:#121417;
+  --n1:#6b747e;--n2:#9aa3ac;--n3:#dfe4e9;--soft:#f4f7f9;--grid:#eef1f4;--cell:#dfe4e9;--hi:#ffe55c;--hi-deep:#e9b800;--hi-ink:#4a4420;--ok-wash:#dff4f1;--late-wash:#ffe9d1;--off-wash:#eef0f2;--r:8px;color-scheme:light}
+:root[data-bg="dark"]{--bg:#14171a;--card:#14171a;--ink:#eef1f4;--mute:#b4bcc5;--line:#2a3037;--a:#eef1f4;--done:#eef1f4;--run:#5fd0c5;--warn:#ffb672;--err:#ffb672;--wait:#a9b2bb;--wi:#ffb672;--s1:#333a42;--s2:#6b747e;--s3:#eef1f4;
+  --n1:#8f99a3;--n2:#6b747e;--n3:#333a42;--soft:#1d2228;--grid:#1d2228;--cell:#333a42;--hi:#6e5f00;--hi-deep:#ffd633;--hi-ink:#eef1f4;--ok-wash:#10302e;--late-wash:#3a2412;--off-wash:#262b31;color-scheme:dark}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink)}
 .nx{max-width:1120px;margin-inline:auto;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:20px;padding:24px 16px 56px}
@@ -471,6 +472,162 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 .m7-tl .lt-more{gap:8px;padding:8px 0 2px}
 .nx-tl-item{padding-bottom:18px}
 .m7-logstack{display:flex;flex-direction:column;gap:20px}
+
+/* ---------- 5판(2026-12-02): 줄 친 실험 노트 ----------
+   흰 종이 + 먹색 + 형광펜 한 가지(노랑). 구역은 상자 없이 굵은 먹색 줄 2px 하나로 시작한다.
+   그림자 0 · 움직임 0 · 붙어 다니는 머리 0 · 빨강 파랑 0. 돈 숫자에는 색을 칠하지 않는다.
+   글자: 12(이름표) · 13(보조) · 15(본문) · 17(이끄는 문장) · 큰 숫자 48 / 64(720~) / 84(1000~). 간격은 4의 배수. */
+.nx{max-width:1180px;font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.5;gap:16px;padding:16px 16px 48px}
+.nx-title{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:0}
+.nx-eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ink)}
+.nx-lede,.nx-meta{font-size:13px;color:var(--mute)}
+.nx-asof{font-weight:400;color:var(--mute)}
+.nx-asof .nx-i{display:none}
+.nx-h2{font-size:20px;font-weight:700;letter-spacing:0}
+.nx-h3{font-size:15px;font-weight:700;letter-spacing:0}
+.nx-desc{font-size:13px}
+.nx-small,.nx-k,.nx-lab,.lt-sub,.lt-note,.lt-hint,.m7-cap,.nx-empty,.nx-load,.nx-lgd-name,.nx-hb-name,.nx-golink,.nx-fold>summary,.nx-glo dd,.nx-chg-r>span,.m7-status{font-size:13px}
+.lt-lead{font-size:17px;font-weight:600;line-height:1.4}
+.lt-h{font-size:15px;font-weight:700}
+.lt-sub-h,.m7-k,.lt-grp-h{font-size:13px;font-weight:700}
+.num,.lt-num,.nx-src-n,.nx-hb-val,.lt-val,.nx-xno{font-variant-numeric:tabular-nums}
+/* 구역: 굵은 줄 하나로 시작하고 상자는 없다 */
+.nx-card{background:none;border:0;border-radius:0;box-shadow:none;padding:12px 0 0;border-top:2px solid var(--ink);gap:8px}
+.lt-home>.nx-card,.nx-page>.nx-card{gap:8px}
+.m7-zone-h{border-top:2px solid var(--ink);padding-top:12px;gap:4px}
+.m7-zone>.nx-card{border-top:0;padding-top:0}
+.m7-zone{gap:8px}
+.m7-eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
+.m7-zone-h .nx-h3{font-size:15px}
+.nx-box{border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.nx-box>summary{padding:12px 0;min-height:44px}
+.nx-box-body{padding:0 0 12px}
+.nx-ph{padding-top:0}
+.nx-page{gap:16px}
+.nx-empty,.nx-load,.m7-status{border-radius:var(--r);background:var(--soft)}
+.nx-warnbox{border-radius:var(--r)}
+/* 화면 고르는 줄: 옆으로 밀지 않고 좁으면 두 줄로 접힌다. 이름 앞 그림은 없다 */
+.nx-tabs{display:flex;flex-wrap:wrap;overflow:visible;gap:0 4px;padding:0;border-radius:0;background:none;border-bottom:1px solid var(--line)}
+.nx-tab{flex:0 0 auto;min-height:44px;padding:10px 8px;border-radius:0;font-size:15px;font-weight:500;color:var(--mute)}
+.nx-tab svg{display:none}
+.nx-tab[aria-selected="true"]{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+/* 형광펜 밑줄 */
+.hl{background:linear-gradient(transparent 56%,var(--hi) 56%);padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* 꼬리표: 색 + 모양 + 낱말 */
+.nx-b,.lt-chip{font-size:12px;font-weight:700;line-height:1.3;border-radius:4px;padding:4px 8px;box-shadow:none;border:0}
+.nx-b .nx-i,.lt-chip .nx-i{width:12px;height:12px}
+.nx-b.k-run,.lt-chip.k-run{background:var(--ok-wash);color:var(--run)}
+.nx-b.k-warn,.nx-b.k-err,.lt-chip.k-warn,.lt-chip.k-err{background:var(--late-wash);color:var(--warn)}
+.nx-b.k-wait,.nx-b.k-todo,.lt-chip.k-wait,.lt-chip.k-todo{background:var(--off-wash);color:var(--wait)}
+.nx-b.k-done,.lt-chip.k-done{background:var(--off-wash);color:var(--ink)}
+.nx-b.k-good,.nx-b.k-half,.nx-b.k-drop{background:var(--off-wash);color:var(--ink)}
+.lt-chip.is-zero{background:none;border:1px solid var(--line);color:var(--mute);font-weight:600}
+.nx-tag{border-radius:4px;font-size:13px}
+.nx-tag.is-key{border-color:var(--ink);color:var(--ink)}
+/* 단추와 입력 */
+.nx-btn,.nx-fbtn{border:1.5px solid var(--ink);border-radius:8px;background:none;font-size:13px;font-weight:600;min-height:44px}
+.nx-fbtn{border:1px solid var(--line);padding:8px 12px}
+.nx-fbtn[aria-pressed="true"],.nx-filter.lt-stats .nx-fbtn[aria-pressed="true"]{background:var(--hi);border-color:var(--ink);color:var(--ink)}
+.nx-filter.lt-stats .nx-fbtn{border:1px solid var(--line);border-radius:8px;background:none;min-height:44px}
+.nx-filter.lt-stats .nx-fbtn[aria-pressed="true"] .lt-num b,.nx-filter.lt-stats .nx-fbtn[aria-pressed="true"] .lt-num span{color:var(--ink)}
+.nx-search,.nx-sel{border-radius:8px;min-height:44px}
+.nx-search input{min-height:42px}
+.nx-sel select{min-height:44px}
+.nx-fold>summary,.nx-golink,.lt-c-foot .nx-golink{min-height:44px}
+.m7-eyebrow{font-size:13px}
+.nx-golink{color:var(--ink);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.nx-vrow{min-height:44px}
+/* 숫자 칸: 상자 없이 가는 줄 하나로 */
+.lt-stat,.nx-glance li{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0 0}
+.lt-stat dt,.nx-glance .nx-k{font-size:13px;font-weight:400;color:var(--mute)}
+.lt-num b,.nx-glance b{font-size:22px;font-weight:700;letter-spacing:0;color:var(--ink)}
+.lt-num span{font-size:13px}
+.nx-val>b{font-size:28px;font-weight:700}
+/* 접힘 표시 */
+.m7-more{border:0;border-radius:0;background:none;padding:0;font-size:13px;font-weight:400;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.m7-more .nx-i{display:none}
+.nx-fold>summary::after,.nx-box>summary::after{border:0;border-radius:0;background:none;padding:0;font-size:13px;font-weight:400;color:var(--mute);text-decoration:underline;text-underline-offset:3px;content:"펼치기"}
+.nx-fold[open]>summary::after,.nx-box[open]>summary::after{content:"접기"}
+.nx-fold{border-top:1px solid var(--line);padding-top:4px}
+.nx-open>summary::after{color:var(--mute);font-weight:400}
+/* 막대와 그림 */
+.lt-meter,.nx-score-bar,.nx-src-bar,.nx-hb-bar,.lt-bar.is-out{background:var(--grid)}
+.lt-meter i,.lt-bar,.nx-score-bar i,.nx-src-bar i,.nx-hb-bar i{background:var(--n1)}
+.lt-s3,.f-a1,.f-good{background:var(--ink)}
+.lt-s2,.f-a2{background:var(--s2)}
+.lt-s1,.f-a3{background:var(--cell);box-shadow:inset 0 0 0 1px var(--s2)}
+.f-a4,.f-drop,.f-half{background:var(--cell)}
+.lt-node{border-radius:50%}
+.nx-sq{border-radius:2px}
+.nx-sq.k-done{background:var(--ink)}
+.nx-sq.k-run{background:var(--run)}
+.nx-sq.k-wait{border:2px solid var(--s2);background:none}
+
+/* ---------- 요약 화면 ---------- */
+.rl-main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.rl-main>*{min-width:0}
+/* 가짜 돈 연습 */
+.rl-big-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rl-big{font-size:48px;font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rl-eq{font-size:17px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
+.rl-chart-box{position:relative;height:96px;border:1px solid var(--line);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px;touch-action:pan-y}
+.rl-chart-box:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rl-chart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rl-area{fill:var(--hi);opacity:.6;stroke:none}
+.rl-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.rl-base{stroke:var(--n1);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.rl-dot{fill:var(--hi-deep);stroke:var(--ink);stroke-width:1.5}
+.rl-dot-min{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.rl-cross{stroke:var(--ink);stroke-width:1;fill:none}
+.rl-cross-dot{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.rl-mark{position:absolute;left:0;top:0;font-size:12px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:4px;padding:0 4px;line-height:1.5;white-space:nowrap;visibility:hidden;pointer-events:none;font-variant-numeric:tabular-nums}
+.rl-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rl-read{font-weight:600;color:var(--ink)}
+.rl-cells{display:flex;gap:2px}
+.rl-cells i{flex:1 1 0;height:8px;background:var(--cell);border-radius:1px}
+.rl-cells i.on{background:var(--ink)}
+/* 새 규칙 찾기 한눈에 */
+.rl-bars{display:flex;flex-direction:column;gap:8px}
+.rl-bar-row{display:grid;grid-template-columns:88px minmax(0,1fr) 56px;align-items:center;gap:8px;font-size:13px}
+.rl-track{height:12px;background:var(--grid);border-radius:4px;overflow:hidden}
+.rl-track i{display:block;height:100%;width:0;background:var(--n1);border-radius:4px}
+.rl-track i.strong{background:var(--ink)}
+.rl-track i.hi{background:var(--hi-deep)}
+.rl-bar-val{text-align:right;font-weight:600;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.rl-steps6{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.rl-steps6 li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;line-height:1.3;color:var(--mute)}
+.rl-steps6 b{position:relative;z-index:1;box-sizing:border-box;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums;border:2px solid var(--s2);color:var(--mute);background:var(--bg)}
+.rl-steps6 li.is-done b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rl-steps6 li.is-now b{background:var(--hi);border-color:var(--ink);color:var(--ink)}
+.rl-steps6 li.is-done,.rl-steps6 li.is-now{color:var(--ink);font-weight:600}
+.rl-steps6 li+li::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--cell)}
+.rl-steps6 li.is-done+li::before{background:var(--ink)}
+.rl-days{display:grid;gap:4px;align-items:end;height:112px;border-bottom:1px solid var(--n1)}
+.rl-days .d{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.rl-days .d b{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.rl-days .d i{display:block;width:60%;max-width:24px;min-height:2px;background:var(--n1);border-radius:4px 4px 0 0}
+.rl-days .d.is-last i{background:var(--ink)}
+.rl-days-x{display:grid;gap:4px;font-size:12px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+/* 돌고 있나 */
+.rl-states{display:flex;flex-direction:column}
+.rl-states li{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid var(--line)}
+.rl-states .s-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.rl-states .s-desc{font-size:13px;color:var(--mute)}
+
+@media (min-width:720px){
+  .nx{gap:28px;padding:28px 16px 64px}
+  .nx-page{gap:28px}
+  .nx-title{font-size:24px}
+  .rl-big{font-size:64px}
+  .rl-chart-box{height:160px}
+  .rl-main{gap:28px}
+}
+@media (min-width:1000px){
+  .nx-title{font-size:26px}
+  .rl-big{font-size:84px}
+  .rl-chart-box{height:220px}
+  .rl-main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+}
 </style>
 </head>
 <body>
@@ -489,18 +646,11 @@ body{margin:0;background:var(--bg);color:var(--ink)}
   <symbol id="nx-i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="nx-i-arrow" viewBox="0 0 16 16"><path d="M2.5 8h10M9 4.2L12.8 8 9 11.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="nx-i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="nx-i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>  <symbol id="nx-t-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></g></symbol>
-  <symbol id="nx-t-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
-  <symbol id="nx-t-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 13.5l2.4-8h11.2l2.4 8v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M4 13.5h4.5l1 2.5h5l1-2.5H20"/></g></symbol>
-  <symbol id="nx-t-filter" viewBox="0 0 24 24"><path d="M4 5.5h16l-6.2 7.2v5.6l-3.6 1.9v-7.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="nx-t-cand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9l1.6 1.6 2.9-3M8 15l1.6 1.6 2.9-3M15 9.5h1.5M15 15.5h1.5"/></g></symbol>
-  <symbol id="nx-t-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6M10 3.5v6l-5.2 8.6a1.8 1.8 0 0 0 1.5 2.7h11.4a1.8 1.8 0 0 0 1.5-2.7L14 9.5v-6"/><path d="M7.4 15.5h9.2"/></g></symbol>
-  <symbol id="nx-t-log" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><circle cx="4.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="4.5" cy="12" r=".6" fill="currentColor"/><circle cx="4.5" cy="17.5" r=".6" fill="currentColor"/></g></symbol>
-</svg>
+  <symbol id="nx-i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <header class="nx-top" id="top">
   <div>
-    <p class="nx-eyebrow" lang="en">Rule Lab</p>
+    <p class="nx-eyebrow" lang="en">RULE LAB</p>
     <h1 class="nx-title">규칙 연구실</h1>
     <p class="nx-lede" id="t-line"></p>
   </div>
@@ -512,13 +662,13 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 </header>
 
 <nav class="nx-tabs" role="tablist" aria-label="볼 화면 고르기">
-  <button type="button" class="nx-tab" role="tab" data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-t-home"/></svg><span>요약</span></button>
-  <button type="button" class="nx-tab" role="tab" data-tab="sources" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-t-search"/></svg><span>볼 곳</span></button>
-  <button type="button" class="nx-tab" role="tab" data-tab="inbox" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-t-inbox"/></svg><span>모은 글</span></button>
-  <button type="button" class="nx-tab" role="tab" data-tab="criteria" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-t-filter"/></svg><span>고르기</span></button>
-  <button type="button" class="nx-tab" role="tab" data-tab="cands" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-t-cand"/></svg><span>후보</span></button>
-  <button type="button" class="nx-tab" role="tab" data-tab="experiments" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-t-flask"/></svg><span>실험</span></button>
-  <button type="button" class="nx-tab" role="tab" data-tab="log" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-t-log"/></svg><span>기록</span></button>
+  <button type="button" class="nx-tab" role="tab" data-tab="home" aria-selected="true"><span>요약</span></button>
+  <button type="button" class="nx-tab" role="tab" data-tab="sources" aria-selected="false" tabindex="-1"><span>볼 곳</span></button>
+  <button type="button" class="nx-tab" role="tab" data-tab="inbox" aria-selected="false" tabindex="-1"><span>모은 글</span></button>
+  <button type="button" class="nx-tab" role="tab" data-tab="criteria" aria-selected="false" tabindex="-1"><span>고르기</span></button>
+  <button type="button" class="nx-tab" role="tab" data-tab="cands" aria-selected="false" tabindex="-1"><span>후보</span></button>
+  <button type="button" class="nx-tab" role="tab" data-tab="experiments" aria-selected="false" tabindex="-1"><span>실험</span></button>
+  <button type="button" class="nx-tab" role="tab" data-tab="log" aria-selected="false" tabindex="-1"><span>기록</span></button>
 </nav>
 
 <div class="nx-load" id="load" role="status"><span id="load-text">자료를 불러오는 중이에요.</span><button type="button" class="nx-btn" id="retry" hidden>다시 불러오기</button></div>
@@ -527,11 +677,43 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 <!-- 요약: 지금 전체 현황 → 지금 확인할 일 → 앞으로 진행할 일 → 전체 진행 단계 → 자료 검토 현황 -->
 <section class="nx-page" id="home" role="tabpanel" aria-label="요약">
   <div class="lt-home m7-one" id="home-grid">
-    <article class="nx-card lt-a" id="sec-a" aria-labelledby="now-h">
-      <div class="lt-head"><h2 class="lt-h" id="now-h">지금 전체 현황</h2><p class="lt-sub" id="a-asof"></p></div>
-      <p class="lt-lead" id="a-say"></p>
-      <dl class="lt-stats" id="a-stats"></dl>
+    <article class="nx-card" id="sec-run" aria-labelledby="run-h" hidden>
+      <div class="lt-head"><h2 class="lt-h" id="run-h">돌고 있나</h2></div>
+      <p class="lt-lead"><span class="hl" id="run-say"></span></p>
+      <ul class="lt-tally" id="run-tally"></ul>
+      <details class="nx-fold" id="run-fold" hidden><summary>하나하나 보기</summary><ul class="rl-states" id="run-list"></ul></details>
     </article>
+
+    <div class="rl-main">
+      <article class="nx-card" id="sec-money" aria-labelledby="money-h" hidden>
+        <div class="lt-head"><h2 class="lt-h" id="money-h">가짜 돈 연습</h2><p class="lt-sub" id="m-day"></p></div>
+        <div class="rl-big-row"><p class="rl-big" id="m-pct">—</p><span class="nx-b k-wait">가짜 돈</span></div>
+        <p class="rl-eq" id="m-eq"></p>
+        <p class="lt-sub" id="m-note"></p>
+        <div class="rl-chart-box" id="m-box" tabindex="0" role="img" aria-label="가짜 돈 연습의 날마다 기록">
+          <svg class="rl-chart" id="m-svg" aria-hidden="true"></svg>
+          <span class="rl-mark" id="m-mark" aria-hidden="true"></span>
+        </div>
+        <p class="rl-cap"><span id="m-start"></span><span class="rl-read" id="m-read"></span></p>
+        <div class="rl-cells" id="m-cells" aria-hidden="true"></div>
+        <p class="lt-sub" id="m-foot"></p>
+        <p><a class="nx-golink" href="/moonlog/">자세한 기록은 문로그에서<svg class="nx-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#nx-i-arrow"/></svg></a></p>
+      </article>
+
+      <article class="nx-card" id="sec-glance" aria-labelledby="glance-h">
+        <div class="lt-head"><h2 class="lt-h" id="glance-h">새 규칙 찾기 한눈에</h2><p class="lt-sub" id="g-asof"></p></div>
+        <p class="lt-lead" id="a-say"></p>
+        <div class="rl-bars" id="g-bars"></div>
+        <p class="m7-cap" id="g-bars-cap"></p>
+        <ol class="rl-steps6" id="g-steps"></ol>
+        <p class="m7-cap" id="g-steps-cap"></p>
+        <div id="g-days-wrap" hidden>
+          <div class="rl-days" id="g-days" role="img"></div>
+          <div class="rl-days-x" id="g-days-x" aria-hidden="true"></div>
+          <p class="m7-cap">날마다 모은 글 수예요.</p>
+        </div>
+      </article>
+    </div>
     <article class="nx-card lt-b" id="sec-b" aria-labelledby="chk-h" hidden>
       <div class="lt-head"><h2 class="lt-h" id="chk-h">지금 확인할 일</h2><p class="lt-sub">오류부터 보여요. 줄을 누르면 자세한 내용이 펼쳐져요.</p></div>
       <ul class="lt-tally" id="b-tally"></ul>
@@ -948,21 +1130,188 @@ body{margin:0;background:var(--bg);color:var(--ink)}
     if (f > 0) { const b = mk('div', 'lt-bar' + (out ? ' is-out' : '')); b.style.width = (f * 100).toFixed(2) + '%'; d.append(b); }
     return d;
   }
+  /* ---------- 5판 · 가짜 돈 연습(문로그 공개 파일 두 개를 그대로 읽는다) ---------- */
+  const MONEY_FILES = ['/moonlog/public/summary.json', '/moonlog/public/equity_daily.json'];
+  let MONEY = null, geo = null, cross = null, crossDot = null, kbI = 0;
+  const comma = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const pctText = (p) => (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(1) + '%';
+  const shortDate = (s) => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s || '')); return m ? Number(m[2]) + '/' + Number(m[3]) : String(s || ''); };
+  /* 오늘과 며칠 차이인가(0 = 오늘, 1 = 어제). 날짜를 못 읽으면 null */
+  function dayGap(s) {
+    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s || '')); if (!m) return null;
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])), t = new Date(); t.setHours(0, 0, 0, 0);
+    return Math.round((t.getTime() - d.getTime()) / 86400000);
+  }
+  /* 가장 높았던 값에서 가장 많이 내려간 구간의 낮은 점 */
+  function worstIdx(rows) {
+    let peak = -Infinity, worst = 0, idx = -1;
+    rows.forEach((r, i) => { if (r.usd > peak) peak = r.usd; const d = peak > 0 ? (r.usd - peak) / peak : 0; if (d < worst) { worst = d; idx = i; } });
+    return idx;
+  }
+  function svgEl(svg, name, attrs) { const e = document.createElementNS(SVGNS, name); Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k])); svg.append(e); return e; }
+  function drawChart() {
+    if (!MONEY) return;
+    const box = $('m-box'), svg = $('m-svg'), rows = MONEY.rows;
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H || rows.length < 2) return;
+    svg.replaceChildren(); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const l = 6, r = 8, t = 8, b = 6, vals = rows.map((x) => x.usd).concat([MONEY.start]);
+    const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = Math.max(1, (hi - lo) * 0.08);
+    const x = (i) => l + (W - l - r) * i / (rows.length - 1);
+    const y = (v) => H - b - (H - t - b) * (v - (lo - pad)) / ((hi + pad) - (lo - pad));
+    geo = { l: l, r: r, W: W, x: x, y: y };
+    const pts = rows.map((p, i) => x(i).toFixed(1) + ',' + y(p.usd).toFixed(1));
+    svgEl(svg, 'polygon', { 'class': 'rl-area', points: x(0).toFixed(1) + ',' + y(MONEY.start).toFixed(1) + ' ' + pts.join(' ') + ' ' + x(rows.length - 1).toFixed(1) + ',' + y(MONEY.start).toFixed(1) });
+    svgEl(svg, 'line', { 'class': 'rl-base', x1: l, x2: W - r, y1: y(MONEY.start), y2: y(MONEY.start) });
+    svgEl(svg, 'polyline', { 'class': 'rl-line', points: pts.join(' ') });
+    if (MONEY.worst >= 0) svgEl(svg, 'circle', { 'class': 'rl-dot-min', cx: x(MONEY.worst), cy: y(rows[MONEY.worst].usd), r: 4 });
+    svgEl(svg, 'circle', { 'class': 'rl-dot', cx: x(rows.length - 1), cy: y(rows[rows.length - 1].usd), r: 5 });
+    cross = svgEl(svg, 'line', { 'class': 'rl-cross', x1: 0, x2: 0, y1: 0, y2: H, visibility: 'hidden' });
+    crossDot = svgEl(svg, 'circle', { 'class': 'rl-cross-dot', cx: 0, cy: 0, r: 4, visibility: 'hidden' });
+    /* 가장 많이 빠졌을 때 이름표: 그 점 바로 아래, 그림 안에 들어오게 */
+    const mark = $('m-mark');
+    if (MONEY.worst >= 0 && mark.textContent) {
+      const mw = mark.offsetWidth, mh = mark.offsetHeight;
+      mark.style.left = Math.max(4, Math.min(W - mw - 4, x(MONEY.worst) - mw / 2)) + 'px';
+      mark.style.top = Math.min(H - mh - 4, y(rows[MONEY.worst].usd) + 8) + 'px';
+      mark.style.visibility = 'visible';
+    }
+  }
+  function sayAt(i) {
+    const r = MONEY.rows[i], p = MONEY.start ? (r.usd / MONEY.start - 1) * 100 : 0;
+    fill('m-read', when(r.date) + ' · ' + comma(r.usd) + '달러 (' + pctText(p) + ')');
+  }
+  function pointAt(i) {
+    if (!geo || !cross) return;
+    const cx = geo.x(i), cy = geo.y(MONEY.rows[i].usd);
+    cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
+    crossDot.setAttribute('cx', cx); crossDot.setAttribute('cy', cy); crossDot.setAttribute('visibility', 'visible');
+    kbI = i; sayAt(i);
+  }
+  function restChart() {
+    if (cross) cross.setAttribute('visibility', 'hidden');
+    if (crossDot) crossDot.setAttribute('visibility', 'hidden');
+    if (MONEY) sayAt(MONEY.rows.length - 1);
+  }
+  function nearestIdx(clientX) {
+    const rect = $('m-box').getBoundingClientRect(), px = clientX - rect.left, n = MONEY.rows.length - 1;
+    return Math.max(0, Math.min(n, Math.round((px - geo.l) / (geo.W - geo.l - geo.r) * n)));
+  }
+  function drawMoney(sum, rows) {
+    MONEY = { sum: sum, rows: rows, start: num(sum['start_usd']) !== null ? num(sum['start_usd']) : rows[0].usd, worst: worstIdx(rows) };
+    const day = num(sum['day']), days = num(sum['days_total']), tp = num(sum['total_pct']), eq = num(sum['equity_usd']), wd = num(sum['worst_drop_pct']);
+    fill('m-day', (day !== null && days !== null) ? days + '일 중 ' + day + '일째' : '');
+    fill('m-pct', tp === null ? '—' : pctText(tp));
+    fill('m-eq', eq === null ? '' : '밤 9시 기록 ' + comma(eq) + '달러');
+    fill('m-note', (sum['as_of'] ? when(sum['as_of']) + ' 기록 · ' : '') + '수수료와 이자를 뺀 값 · 매일 밤 새 기록이 올라와요');
+    fill('m-start', when(rows[0].date) + ' ' + comma(MONEY.start) + '달러');
+    const mark = $('m-mark'); mark.replaceChildren();
+    if (wd !== null && MONEY.worst >= 0) put(mark, pctText(wd) + ' · ' + when(rows[MONEY.worst].date));
+    const cells = $('m-cells'); cells.replaceChildren();
+    const nAll = days !== null ? days : rows.length, nOn = day !== null ? day : rows.length;
+    for (let i = 0; i < nAll; i++) cells.append(mk('i', i < nOn ? 'on' : ''));
+    fill('m-foot', (days !== null && day !== null) ? '칸 하나가 하루예요. ' + days + '칸 가운데 ' + day + '칸이 찼어요.' : '');
+    $('m-box').setAttribute('aria-label', '가짜 돈 연습의 날마다 기록. ' + when(rows[0].date) + ' ' + comma(MONEY.start) + '달러에서 시작해 ' + when(rows[rows.length - 1].date) + ' ' + comma(rows[rows.length - 1].usd) + '달러예요.' + (wd !== null && MONEY.worst >= 0 ? ' 가장 많이 빠졌을 때는 ' + when(rows[MONEY.worst].date) + ' ' + pctText(wd) + '이에요.' : ''));
+    $('sec-money').hidden = false;
+    kbI = rows.length - 1;
+    drawChart(); restChart();
+  }
+  (function moneyKeys() {
+    const box = $('m-box');
+    box.addEventListener('pointermove', (e) => { if (geo && MONEY) pointAt(nearestIdx(e.clientX)); });
+    box.addEventListener('pointerdown', (e) => { if (geo && MONEY) pointAt(nearestIdx(e.clientX)); });
+    box.addEventListener('pointerleave', restChart);
+    box.addEventListener('blur', restChart);
+    box.addEventListener('keydown', (e) => {
+      if (!MONEY || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      pointAt(Math.max(0, Math.min(MONEY.rows.length - 1, kbI + (e.key === 'ArrowLeft' ? -1 : 1)))); e.preventDefault();
+    });
+  })();
+
+  /* ---------- 5판 · 돌고 있나(공개 자료로 알 수 있는 것만) ---------- */
+  function drawRun() {
+    const errs = arr(obj(HM['지금 확인할 일'])['오류']);
+    const days = arr(HM['날마다']).slice().sort((a, b) => String(b['날짜'] || '').localeCompare(String(a['날짜'] || '')));
+    const lastDay = days.length ? days[0]['날짜'] : null;
+    const rows = [];
+    let say = '';
+    if (MONEY) {
+      const g = dayGap(MONEY.sum['as_of']), fresh = g !== null && g <= 1;
+      if (fresh) { say = '가짜 돈 연습 봇은 돌고 있어요. 진짜 돈은 아직 안 켰어요.'; rows.push(['가짜 돈 연습 봇', 'run', '돌고 있음', '밤 9시마다 기록을 남겨요. 마지막 기록은 ' + when(MONEY.sum['as_of']) + '이에요.']); }
+      else { say = '가짜 돈 연습 기록이 ' + when(MONEY.sum['as_of']) + '에 멈춰 있어요.'; rows.push(['가짜 돈 연습 봇', 'warn', '멈춰 있음', '마지막 기록이 ' + when(MONEY.sum['as_of']) + '이에요.']); }
+      rows.push(['진짜 돈', 'wait', '안 켬', '이 봇은 진짜 돈으로 돌린 적이 아직 없어요.']);
+    }
+    if (lastDay) {
+      const g = dayGap(lastDay), fresh = g !== null && g <= 1;
+      rows.push(['매일 글 모으기', fresh ? 'run' : 'wait', fresh ? '돌았음' : '마지막 기록', '마지막으로 모은 날은 ' + when(lastDay) + '이에요.']);
+      if (!say) say = '매일 글을 모으고 있어요. 마지막으로 모은 날은 ' + when(lastDay) + '이에요.';
+    }
+    errs.forEach((r) => rows.push([r['제목'] || '확인할 일', 'err', '손볼 것', r['한 줄 까닭'] || '']));
+    const onN = rows.filter((r) => r[1] === 'run').length;
+    const tally = $('run-tally'); tally.replaceChildren();
+    tally.append(chip('run', '도는 것', onN, '가지'), chip('err', '손볼 것', errs.length, '건'));
+    fill('run-say', say);
+    const list = $('run-list'); list.replaceChildren();
+    rows.forEach((r) => {
+      const li = mk('li'), top = mk('span', 's-top'), name = mk('span', null, r[0]);
+      top.append(name, badge(r[1] === 'run' ? '진행 중' : (r[1] === 'err' ? '오류' : (r[1] === 'warn' ? '주의' : '시작 전')), r[2]));
+      li.append(top);
+      if (r[3]) li.append(mk('span', 's-desc', r[3]));
+      list.append(li);
+    });
+    $('run-fold').hidden = !rows.length;
+    $('sec-run').hidden = !say && !rows.length;
+  }
+
+  /* ---------- 5판 · 새 규칙 찾기 한눈에 ---------- */
+  function barRow(name, n, unit, max, cls) {
+    const row = mk('div', 'rl-bar-row'), track = mk('div', 'rl-track'), f = mk('i', cls);
+    f.style.width = (max > 0 ? Math.max(0, Math.min(100, n / max * 100)) : 0) + '%';
+    track.append(f);
+    row.append(mk('span', null, name), track, mk('span', 'rl-bar-val', n + unit));
+    return row;
+  }
+  function drawGlance(total, detail, nCand, steps, sum, kw) {
+    const bars = $('g-bars'); bars.replaceChildren();
+    const max = Math.max(1, total);
+    bars.append(barRow('모은 글', total, '편', max, 'strong'), barRow('자세히 본 글', detail, '편', max, 'hi'), barRow('실험 후보', nCand, '개', max, ''));
+    const other = Object.keys(sum).filter((k) => k !== '모은 글' && k !== '더 볼 것' && num(sum[k]) !== null && num(sum[k]) > 0).map((k) => (kw[k] || k) + ' ' + num(sum[k]) + '편');
+    fill('g-bars-cap', (total && other.length) ? '모은 글 ' + total + '편 가운데 ' + other.join(' · ') + '이에요.' : '');
+    const ol = $('g-steps'); ol.replaceChildren(); ol.hidden = !steps.length;
+    steps.forEach((s) => { const li = mk('li', s.k === 'run' ? 'is-now' : (s.k === 'done' ? 'is-done' : null)); li.append(mk('b', null, s.no), mk('span', null, s.name || '—')); ol.append(li); });
+    const on = steps.filter((s) => s.k === 'run');
+    fill('g-steps-cap', !steps.length ? '' : (on.length ? '단계 ' + steps.length + '개 가운데 형광으로 칠한 곳이 지금 하는 단계예요. 끝난 단계는 먹색이에요.' : '단계 ' + steps.length + '개 가운데 지금 하는 단계가 없어요.'));
+    const dd = arr(HM['날마다']).slice().sort((a, b) => String(a['날짜'] || '').localeCompare(String(b['날짜'] || '')));
+    $('g-days-wrap').hidden = !dd.length;
+    if (dd.length) {
+      const g = $('g-days'), xs = $('g-days-x'); g.replaceChildren(); xs.replaceChildren();
+      const cols = 'repeat(' + dd.length + ',minmax(0,1fr))';
+      g.style.gridTemplateColumns = cols; xs.style.gridTemplateColumns = cols;
+      const dmax = Math.max(1, ...dd.map((d) => num(d['모은 글']) || 0));
+      dd.forEach((d, i) => {
+        const n = num(d['모은 글']) || 0, col = mk('div', 'd' + (i === dd.length - 1 ? ' is-last' : '')), bar = mk('i');
+        bar.style.height = (n / dmax * 76) + '%';
+        col.append(mk('b', null, n), bar); g.append(col);
+        xs.append(mk('span', null, shortDate(d['날짜'])));
+      });
+      g.setAttribute('aria-label', '날마다 모은 글 수: ' + dd.map((d) => when(d['날짜']) + ' ' + (num(d['모은 글']) || 0) + '편').join(', '));
+    }
+  }
+
   function drawHome() {
     fill('t-line', B['한줄']); fill('t-asof', when(B['기준시각']) || '—'); fill('t-note', B['알림']); fill('t-mask', B['가림 표시']); fill('f-mask', B['가림 표시']);
     const sum = obj(IN['요약']), list = items(), drops = arr(CA['떨어뜨린 것']), cands = arr(CA['후보']), flow = arr(B['흐름']);
-    const kw = words('분류 보이는 말'), gw = words('걸린 문 보이는 말'), hint = obj(HM['숫자 뜻']);
+    const kw = words('분류 보이는 말'), gw = words('걸린 문 보이는 말');
     const count = (k) => num(sum[k]) !== null ? num(sum[k]) : list.filter((g) => String(g['분류'] || '분류 없음') === k).length;
     const total = num(sum['모은 글']) !== null ? num(sum['모은 글']) : list.length, detail = count('더 볼 것'), nCand = cands.length;
     const lines = arr(HM['진행 단계 한 줄']);
     const steps = flow.map((s, i) => { const no = (s['순서'] !== null && s['순서'] !== undefined) ? s['순서'] : i + 1; const st = STEP_SAY[String(s['상태'])] || String(s['상태'] || NONE); return { no: no, name: s['단계'], st: st, k: kind(st), line: obj(lines.find((l) => l && String(l['순서']) === String(no)))['한 줄'], mean: s['뜻'], long: s['지금'] }; });
 
-    /* 지금 전체 현황 */
-    fill('a-asof', HM['기준시각'] ? when(HM['기준시각']) + ' 기준' : '');
-    fill('a-say', text(HM['요약 한 문장']) || (!total ? '아직 모은 글이 없어요.' : '글 ' + total + '건을 모아 ' + detail + '건을 자세히 봤어요. ' + (nCand > 0 ? '실험 후보는 ' + nCand + '개예요.' : '실험할 만한 것은 아직 없어요.')));
-    const on = steps.filter((s) => s.st === '진행 중'), word = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][steps.length];
-    const stepHint = text(hint['지금 단계']) || (on.length ? (word ? word + ' 단계' : steps.length + '단계') + ' 가운데 ' + on.map((s) => "'" + s.name + "'").join(' · ') : (steps.length ? '지금 진행 중인 단계가 없어요' : ''));
-    tiles('a-stats', [['모은 글', total, '건', text(hint['모은 글'])], ['자세히 본 글', detail, '건', text(hint['자세히 본 글'])], ['실험 후보', nCand, '개', text(hint['실험 후보'])], ['지금 단계', on.length ? on.map((s) => s.no).join(' · ') : '—', on.length ? '단계' : '', stepHint]]);
+    /* 5판: 새 규칙 찾기 한눈에(결론 한 줄 · 걸러진 흐름 막대 셋 · 단계 줄 · 날마다 막대)와 돌고 있나 */
+    fill('g-asof', HM['기준시각'] ? when(HM['기준시각']) + ' 기준' : '');
+    fill('a-say', text(HM['요약 한 문장']) || (!total ? '아직 모은 글이 없어요.' : '글 ' + total + '편을 모아 ' + detail + '편을 자세히 봤어요. ' + (nCand > 0 ? '실험 후보는 ' + nCand + '개예요.' : '실험 후보는 아직 없어요.')));
+    drawGlance(total, detail, nCand, steps, sum, kw);
+    drawRun();
 
     /* 지금 확인할 일: 자료에 갈래가 아예 없으면 그 갈래는 통째로 빼고, 있는데 비어 있으면 '없어요' */
     const chk = obj(HM['지금 확인할 일']), tally = $('b-tally'), groups = $('b-groups'); tally.replaceChildren(); groups.replaceChildren();
@@ -1350,19 +1699,34 @@ body{margin:0;background:var(--bg);color:var(--ink)}
   function setBg(dark, keep) {
     document.documentElement.setAttribute('data-bg', dark ? 'dark' : 'light');
     const b = $('bg-btn'); b.textContent = dark ? '밝은 바탕으로 보기' : '어두운 바탕으로 보기'; b.setAttribute('aria-pressed', String(dark));
-    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', dark ? '#15171a' : '#f3f2ef');
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', dark ? '#14171a' : '#ffffff');
     if (keep) { try { localStorage.setItem('rule-lab-bg', dark ? 'dark' : 'light'); } catch (e) { /* 기억하지 못해도 화면은 바뀐다 */ } }
   }
   $('bg-btn').addEventListener('click', () => setBg(document.documentElement.getAttribute('data-bg') !== 'dark', true));
   try { if (localStorage.getItem('rule-lab-bg') === 'dark') setBg(true, false); } catch (e) { /* 기억해 둔 것이 없다 */ }
   /* 폰 너비와 넓은 화면을 오갈 때 접고 펼치는 모양을 다시 맞춘다 */
-  let wasWide = wide();
-  window.addEventListener('resize', () => { const w = wide(); if (w !== wasWide && !$('app').classList.contains('is-wait')) { wasWide = w; drawHome(); drawSources(); drawLog(); } });
+  let wasWide = wide(), rz = 0;
+  window.addEventListener('resize', () => {
+    const w = wide();
+    if (w !== wasWide && !$('app').classList.contains('is-wait')) { wasWide = w; drawHome(); drawSources(); drawLog(); }
+    clearTimeout(rz); rz = setTimeout(() => { if (MONEY) { drawChart(); restChart(); } }, 120);
+  });
 
   /* ---------- 자료 읽기 ---------- */
   async function getJson(name, must) {
     try { const r = await fetch(name, { cache: 'no-cache' }); if (!r.ok) throw new Error(name + ' ' + r.status); return obj(await r.json()); }
     catch (e) { if (must) throw e; return {}; }
+  }
+  /* 가짜 돈 연습: 같은 주소 아래의 문로그 공개 파일 둘. 하나라도 못 읽으면 그 칸은 통째로 안 보인다 */
+  async function loadMoney() {
+    MONEY = null; $('sec-money').hidden = true;
+    try {
+      const got = await Promise.all(MONEY_FILES.map((f) => fetch(f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
+      const sum = obj(got[0]);
+      const rows = arr(obj(got[1])['rows']).map((r) => ({ date: String(obj(r)['date'] || ''), usd: num(obj(r)['usd']) })).filter((r) => r.date && r.usd !== null);
+      if (rows.length < 2 || num(sum['total_pct']) === null) return;
+      drawMoney(sum, rows);
+    } catch (e) { /* 못 읽으면 가짜 돈 칸은 안 보이고 나머지는 그대로 */ }
   }
   async function load() {
     const box = $('load'), retry = $('retry'); box.hidden = false; retry.hidden = true; $('load-text').textContent = '자료를 불러오는 중이에요.';
@@ -1371,6 +1735,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
       B = got[0]; CM = got[1]; IN = got[2]; CA = got[3]; EX = got[4]; HM = got[5];
       box.hidden = true; $('app').classList.remove('is-wait'); renderAll();
       const h = String(location.hash || '').slice(1); if (h && /^[a-z-]+$/.test(h) && h !== 'home') go(h);
+      loadMoney().then(drawRun);
     } catch (e) {
       $('load-text').textContent = location.protocol === 'file:' ? '이 화면은 웹 주소로 열어야 자료가 보여요. 내 컴퓨터에 있는 파일을 바로 열면 자료를 읽지 못해요.' : '자료를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.';
       retry.hidden = false;
