@@ -569,7 +569,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 /* ---------- 요약 화면 ---------- */
 .rl-main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .rl-main>*{min-width:0}
-/* 가짜 돈 연습 */
+/* 돈 칸(모의 투자 · 실제 투자) */
 .rl-big-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .rl-big{font-size:48px;font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .rl-eq{font-size:17px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
@@ -589,6 +589,20 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 .rl-cells{display:flex;gap:2px}
 .rl-cells i{flex:1 1 0;height:8px;background:var(--cell);border-radius:1px}
 .rl-cells i.on{background:var(--ink)}
+/* 6판(2026-12-04): 돈 칸의 탭 둘(모의 투자 · 실제 투자). 고른 쪽은 먹색을 뒤집는다. 누르는 자리는 44 이상. 칸 제목은 18 */
+.lt-h{font-size:18px}
+.rl-money-head{align-items:center}
+.rl-seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;padding:2px;gap:2px}
+.rl-seg button{font:inherit;font-size:15px;font-weight:600;border:0;cursor:pointer;background:transparent;color:var(--n1);padding:0 14px;border-radius:6px;min-width:44px;min-height:44px}
+.rl-seg button[aria-selected="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+.rl-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rl-big.is-empty{font-size:32px;color:var(--n1)}
+.rl-under{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rl-state{font-size:13px;color:var(--mute)}
+.rl-state .nx-b{margin-right:8px;vertical-align:middle}
+.rl-empty{min-height:96px;border:1px dashed var(--cell);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--n1);padding:8px 16px;white-space:pre-line}
+.rl-footnote{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.rl-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* 새 규칙 찾기 한눈에 */
 .rl-bars{display:flex;flex-direction:column;gap:8px}
 .rl-bar-row{display:grid;grid-template-columns:88px minmax(0,1fr) 56px;align-items:center;gap:8px;font-size:13px}
@@ -660,6 +674,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
   <div class="nx-meta">
     <p class="nx-asof"><svg class="nx-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#nx-i-clock"/></svg><span id="t-asof">—</span> 기준 · 한국 시각</p>
     <p id="t-note"></p>
+    <p id="t-note2"></p>
     <p id="t-mask"></p>
   </div>
 </header>
@@ -689,18 +704,27 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 
     <div class="rl-main">
       <article class="nx-card" id="sec-money" aria-labelledby="money-h" hidden>
-        <div class="lt-head"><h2 class="lt-h" id="money-h">가짜 돈 연습</h2><p class="lt-sub" id="m-day"></p></div>
-        <div class="rl-big-row"><p class="rl-big" id="m-pct">—</p><span class="nx-b k-wait">가짜 돈</span></div>
-        <p class="rl-eq" id="m-eq"></p>
-        <p class="lt-sub" id="m-note"></p>
-        <div class="rl-chart-box" id="m-box" tabindex="0" role="img" aria-label="가짜 돈 연습의 날마다 기록">
+        <div class="lt-head rl-money-head">
+          <h2 class="lt-h" id="money-h">모의 투자</h2>
+          <div class="rl-seg" id="m-tabs" role="tablist" aria-label="어느 쪽을 볼까요" hidden>
+            <button type="button" role="tab" id="m-tab-paper" data-money="paper" aria-selected="true">모의 투자</button>
+            <button type="button" role="tab" id="m-tab-real" data-money="real" aria-selected="false" tabindex="-1">실제 투자</button>
+          </div>
+          <p class="lt-sub" id="m-day"></p>
+        </div>
+        <div class="rl-big-row"><p class="rl-big" id="m-pct">—</p><span class="nx-b k-wait" id="m-tag">모의 투자</span></div>
+        <p class="rl-under" id="m-eq"></p>
+        <p class="rl-state" id="m-note"></p>
+        <div class="rl-chart-box" id="m-box" tabindex="0" role="img" aria-label="모의 투자 기록의 날마다 흐름">
           <svg class="rl-chart" id="m-svg" aria-hidden="true"></svg>
           <span class="rl-mark" id="m-mark" aria-hidden="true"></span>
         </div>
-        <p class="rl-cap"><span id="m-start"></span><span class="rl-read" id="m-read"></span></p>
+        <p class="rl-empty" id="m-empty" hidden></p>
+        <p class="rl-cap" id="m-cap"><span id="m-start"></span><span class="rl-read" id="m-read"></span></p>
         <div class="rl-cells" id="m-cells" aria-hidden="true"></div>
         <p class="lt-sub" id="m-foot"></p>
-        <p><a class="nx-golink" href="/moonlog/">자세한 기록은 문로그에서<svg class="nx-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#nx-i-arrow"/></svg></a></p>
+        <p class="rl-footnote" id="m-foot2" hidden></p>
+        <p id="m-link"><a class="nx-golink" href="/moonlog/">자세한 기록은 문로그에서<svg class="nx-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#nx-i-arrow"/></svg></a></p>
       </article>
 
       <article class="nx-card" id="sec-glance" aria-labelledby="glance-h">
@@ -714,6 +738,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
           <div class="rl-days" id="g-days" role="img"></div>
           <div class="rl-days-x" id="g-days-x" aria-hidden="true"></div>
           <p class="m7-cap">날마다 모은 글 수예요.</p>
+          <p class="m7-cap" id="g-days-cut" hidden>가까운 9일만 그렸어요.</p>
         </div>
       </article>
     </div>
@@ -1133,11 +1158,16 @@ body{margin:0;background:var(--bg);color:var(--ink)}
     if (f > 0) { const b = mk('div', 'lt-bar' + (out ? ' is-out' : '')); b.style.width = (f * 100).toFixed(2) + '%'; d.append(b); }
     return d;
   }
-  /* ---------- 5판 · 가짜 돈 연습(문로그 공개 파일 두 개를 그대로 읽는다) ---------- */
+  /* ---------- 6판 · 돈 칸: 모의 투자(문로그 공개 파일 둘)와 실제 투자(같은 폴더의 파일 둘 — 수익률과 때뿐) ---------- */
   const MONEY_FILES = ['/moonlog/public/summary.json', '/moonlog/public/equity_daily.json'];
-  let MONEY = null, geo = null, cross = null, crossDot = null, kbI = 0;
+  const REAL_FILES = ['real.json', 'real_points.json'];
+  const REAL_STATES = ['run', 'hold', 'late', 'off'];
+  let MONEY = null, REAL = null, TAB = 'paper', geo = null, cross = null, crossDot = null, kbI = 0;
+  const cur = () => (TAB === 'real' ? REAL : MONEY);
   const comma = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const pctText = (p) => (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(1) + '%';
+  /* 실제 투자의 수익률: 0 은 부호 없이 적는다 */
+  const realPct = (p) => (p > 0 ? '+' : (p < 0 ? '−' : '')) + Math.abs(p).toFixed(1) + '%';
   const shortDate = (s) => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s || '')); return m ? Number(m[2]) + '/' + Number(m[3]) : String(s || ''); };
   /* 오늘과 며칠 차이인가(0 = 오늘, 1 = 어제). 날짜를 못 읽으면 null */
   function dayGap(s) {
@@ -1145,48 +1175,70 @@ body{margin:0;background:var(--bg);color:var(--ink)}
     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])), t = new Date(); t.setHours(0, 0, 0, 0);
     return Math.round((t.getTime() - d.getTime()) / 86400000);
   }
+  /* 실제 투자 파일의 때는 '2026-12-06 17:00' 꼴의 한국 시각이다. 그때를 숫자로(못 읽으면 null) · 오늘의 한국 날짜 · 한국 날짜로 며칠 차이 */
+  function kstMs(s) { const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(String(s || '')); return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 9, Number(m[5])) : null; }
+  const kstToday = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  function kstGap(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); if (!m) return null; const t = kstToday().split('-').map(Number); return Math.round((Date.UTC(t[0], t[1] - 1, t[2]) - Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) / 86400000); }
+  /* '2026-12-06 17:00' → '12월 6일 17:00'. 오늘이면 '오늘 17:00'(짧게 = '17:00') */
+  function atWords(s, short) { const str = String(s || ''), day = str.slice(0, 10), t = str.slice(11); if (day !== kstToday()) return when(str); return short ? t : '오늘 ' + t; }
   /* 가장 높았던 값에서 가장 많이 내려간 구간의 낮은 점 */
   function worstIdx(rows) {
     let peak = -Infinity, worst = 0, idx = -1;
     rows.forEach((r, i) => { if (r.usd > peak) peak = r.usd; const d = peak > 0 ? (r.usd - peak) / peak : 0; if (d < worst) { worst = d; idx = i; } });
     return idx;
   }
+  /* 실제 투자의 지금 상태: 파일의 낱말 넷 + 첫 확인 전(wait). 올라온 기록이 그저께 것이거나 더 오래됐으면 도는 중이라 하지 않는다 */
+  function realState() {
+    if (REAL.tp === null) return 'wait';
+    const g = kstGap(REAL.sum['as_of']);
+    if ((REAL.state === 'run' || REAL.state === 'hold') && (g === null || g > 1)) return 'late';
+    return REAL.state;
+  }
+  /* 마지막 확인 뒤로 얼마나 지났나: '그 뒤로 14시간째' · 이틀이 넘으면 '그 뒤로 3일째' · 한 시간이 안 됐으면 '그 뒤로' */
+  function sinceWords(at) { const ms = kstMs(at), h = ms === null ? 0 : Math.floor((Date.now() - ms) / 3600000); return h < 1 ? '그 뒤로' : (h < 48 ? '그 뒤로 ' + h + '시간째' : '그 뒤로 ' + Math.floor(h / 24) + '일째'); }
   function svgEl(svg, name, attrs) { const e = document.createElementNS(SVGNS, name); Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k])); svg.append(e); return e; }
   function drawChart() {
-    if (!MONEY) return;
-    const box = $('m-box'), svg = $('m-svg'), rows = MONEY.rows;
+    const c = cur(); if (!c) return;
+    const box = $('m-box'), svg = $('m-svg'), rows = c.rows, real = TAB === 'real';
     const W = box.clientWidth, H = box.clientHeight;
-    if (!W || !H || rows.length < 2) return;
+    if (box.hidden || !W || !H || rows.length < 2) return;
     svg.replaceChildren(); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    const l = 6, r = 8, t = 8, b = 6, vals = rows.map((x) => x.usd).concat([MONEY.start]);
-    const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = Math.max(1, (hi - lo) * 0.08);
+    /* 모의 투자는 달러(시작 금액이 바탕 줄), 실제 투자는 수익률(0% 가 바탕 줄) */
+    const v = (p) => (real ? p.pct : p.usd), base = real ? 0 : c.start;
+    const l = 6, r = 8, t = 8, b = 6, vals = rows.map(v).concat([base]);
+    /* 실제 투자: 세로 범위를 적어도 −1.0 ~ +1.0%p 로 둔다. 그보다 작게 움직인 날이 깊은 골짜기로 보이지 않게(값이 그 밖으로 나가면 그만큼 넓어진다) */
+    const REAL_SPAN = 1.0;
+    const lo = Math.min.apply(null, real ? vals.concat([-REAL_SPAN]) : vals), hi = Math.max.apply(null, real ? vals.concat([REAL_SPAN]) : vals), pad = real ? Math.max(0.05, (hi - lo) * 0.14) : Math.max(1, (hi - lo) * 0.08);
     const x = (i) => l + (W - l - r) * i / (rows.length - 1);
-    const y = (v) => H - b - (H - t - b) * (v - (lo - pad)) / ((hi + pad) - (lo - pad));
-    geo = { l: l, r: r, W: W, x: x, y: y };
-    const pts = rows.map((p, i) => x(i).toFixed(1) + ',' + y(p.usd).toFixed(1));
-    svgEl(svg, 'polygon', { 'class': 'rl-area', points: x(0).toFixed(1) + ',' + y(MONEY.start).toFixed(1) + ' ' + pts.join(' ') + ' ' + x(rows.length - 1).toFixed(1) + ',' + y(MONEY.start).toFixed(1) });
-    svgEl(svg, 'line', { 'class': 'rl-base', x1: l, x2: W - r, y1: y(MONEY.start), y2: y(MONEY.start) });
+    const y = (n) => H - b - (H - t - b) * (n - (lo - pad)) / ((hi + pad) - (lo - pad));
+    geo = { l: l, r: r, W: W, x: x, y: y, v: v };
+    const pts = rows.map((p, i) => x(i).toFixed(1) + ',' + y(v(p)).toFixed(1));
+    svgEl(svg, 'polygon', { 'class': 'rl-area', points: x(0).toFixed(1) + ',' + y(base).toFixed(1) + ' ' + pts.join(' ') + ' ' + x(rows.length - 1).toFixed(1) + ',' + y(base).toFixed(1) });
+    svgEl(svg, 'line', { 'class': 'rl-base', x1: l, x2: W - r, y1: y(base), y2: y(base) });
     svgEl(svg, 'polyline', { 'class': 'rl-line', points: pts.join(' ') });
-    if (MONEY.worst >= 0) svgEl(svg, 'circle', { 'class': 'rl-dot-min', cx: x(MONEY.worst), cy: y(rows[MONEY.worst].usd), r: 4 });
-    svgEl(svg, 'circle', { 'class': 'rl-dot', cx: x(rows.length - 1), cy: y(rows[rows.length - 1].usd), r: 5 });
+    if (c.worst >= 0) svgEl(svg, 'circle', { 'class': 'rl-dot-min', cx: x(c.worst), cy: y(v(rows[c.worst])), r: 4 });
+    svgEl(svg, 'circle', { 'class': 'rl-dot', cx: x(rows.length - 1), cy: y(v(rows[rows.length - 1])), r: 5 });
     cross = svgEl(svg, 'line', { 'class': 'rl-cross', x1: 0, x2: 0, y1: 0, y2: H, visibility: 'hidden' });
     crossDot = svgEl(svg, 'circle', { 'class': 'rl-cross-dot', cx: 0, cy: 0, r: 4, visibility: 'hidden' });
-    /* 가장 많이 빠졌을 때 이름표: 그 점 바로 아래, 그림 안에 들어오게 */
+    /* 가장 많이 줄었을 때 이름표: 그 점 바로 아래, 그림 안에 들어오게 */
     const mark = $('m-mark');
-    if (MONEY.worst >= 0 && mark.textContent) {
+    if (c.worst >= 0 && mark.textContent) {
       const mw = mark.offsetWidth, mh = mark.offsetHeight;
-      mark.style.left = Math.max(4, Math.min(W - mw - 4, x(MONEY.worst) - mw / 2)) + 'px';
-      mark.style.top = Math.min(H - mh - 4, y(rows[MONEY.worst].usd) + 8) + 'px';
+      mark.style.left = Math.max(4, Math.min(W - mw - 4, x(c.worst) - mw / 2)) + 'px';
+      mark.style.top = Math.min(H - mh - 4, y(v(rows[c.worst])) + 8) + 'px';
       mark.style.visibility = 'visible';
     }
   }
   function sayAt(i) {
-    const r = MONEY.rows[i], p = MONEY.start ? (r.usd / MONEY.start - 1) * 100 : 0;
+    const c = cur(); if (!c || !c.rows[i]) return;
+    const r = c.rows[i];
+    if (TAB === 'real') { fill('m-read', (c.rows[0].at.slice(0, 10) === kstToday() ? atWords(r.at, true) : when(r.at)) + ' ' + realPct(r.pct)); return; }
+    const p = c.start ? (r.usd / c.start - 1) * 100 : 0;
     fill('m-read', when(r.date) + ' · ' + comma(r.usd) + '달러 (' + pctText(p) + ')');
   }
   function pointAt(i) {
-    if (!geo || !cross) return;
-    const cx = geo.x(i), cy = geo.y(MONEY.rows[i].usd);
+    const c = cur(); if (!geo || !cross || !c) return;
+    const cx = geo.x(i), cy = geo.y(geo.v(c.rows[i]));
     cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
     crossDot.setAttribute('cx', cx); crossDot.setAttribute('cy', cy); crossDot.setAttribute('visibility', 'visible');
     kbI = i; sayAt(i);
@@ -1194,56 +1246,140 @@ body{margin:0;background:var(--bg);color:var(--ink)}
   function restChart() {
     if (cross) cross.setAttribute('visibility', 'hidden');
     if (crossDot) crossDot.setAttribute('visibility', 'hidden');
-    if (MONEY) sayAt(MONEY.rows.length - 1);
+    const c = cur(); if (c && c.rows.length) sayAt(c.rows.length - 1);
   }
   function nearestIdx(clientX) {
-    const rect = $('m-box').getBoundingClientRect(), px = clientX - rect.left, n = MONEY.rows.length - 1;
+    const rect = $('m-box').getBoundingClientRect(), px = clientX - rect.left, n = cur().rows.length - 1;
     return Math.max(0, Math.min(n, Math.round((px - geo.l) / (geo.W - geo.l - geo.r) * n)));
   }
-  function drawMoney(sum, rows) {
-    MONEY = { sum: sum, rows: rows, start: num(sum['start_usd']) !== null ? num(sum['start_usd']) : rows[0].usd, worst: worstIdx(rows) };
+  /* 큰 숫자 옆 꼬리표 · 그래프 자리 · 맨 아래 가는 줄 */
+  function tagEl(k, label, withIcon) { const b = document.createElement('span'); b.className = 'nx-b k-' + k; if (withIcon) b.append(ico(k)); put(b, label); return b; }
+  function setTag(k, label, withIcon) { const old = $('m-tag'), b = tagEl(k, label, withIcon); b.id = 'm-tag'; old.replaceWith(b); }
+  function setChart(on, emptyText) {
+    $('m-box').hidden = !on; $('m-cap').hidden = !on;
+    const e = fill('m-empty', on ? '' : emptyText); e.hidden = on;
+    if (!on) { geo = null; cross = null; crossDot = null; $('m-svg').replaceChildren(); }
+  }
+  function footNote(t) { const e = fill('m-foot2', t); e.hidden = !t; }
+  function stateLine(k, label, words) { const e = $('m-note'); e.replaceChildren(); if (label) e.append(tagEl(k, label, true)); if (words) e.append(mk('span', null, words)); }
+  function paintPaper() {
+    const sum = MONEY.sum, rows = MONEY.rows;
     const day = num(sum['day']), days = num(sum['days_total']), tp = num(sum['total_pct']), eq = num(sum['equity_usd']), wd = num(sum['worst_drop_pct']);
     fill('m-day', (day !== null && days !== null) ? days + '일 중 ' + day + '일째' : '');
-    fill('m-pct', tp === null ? '—' : pctText(tp));
-    fill('m-eq', eq === null ? '' : '밤 9시 기록 ' + comma(eq) + '달러');
-    fill('m-note', (sum['as_of'] ? when(sum['as_of']) + ' 기록 · ' : '') + '수수료와 이자를 뺀 값 · 매일 밤 새 기록이 올라와요');
-    fill('m-start', when(rows[0].date) + ' ' + comma(MONEY.start) + '달러');
-    const mark = $('m-mark'); mark.replaceChildren();
-    if (wd !== null && MONEY.worst >= 0) put(mark, pctText(wd) + ' · ' + when(rows[MONEY.worst].date));
-    const cells = $('m-cells'); cells.replaceChildren();
+    fill('m-pct', tp === null ? '—' : pctText(tp)).classList.remove('is-empty');
+    setTag('wait', '모의 투자', false);
+    fill('m-eq', eq === null ? '' : comma(MONEY.start) + '달러로 시작해서 밤 9시 기록이 ' + comma(eq) + '달러예요.');
+    stateLine('', '', (sum['as_of'] ? when(sum['as_of']) + ' 기록 · ' : '') + '수수료와 이자를 뺀 값 · 매일 밤 새 기록이 올라와요');
+    setChart(true);
+    fill('m-start', when(rows[0].date) + ' 시작 ' + comma(MONEY.start) + '달러');
+    const mark = $('m-mark'); mark.replaceChildren(); mark.style.visibility = 'hidden';
+    if (wd !== null && MONEY.worst >= 0) put(mark, '가장 많이 줄었을 때 ' + pctText(wd) + ' · ' + when(rows[MONEY.worst].date));
+    const cells = $('m-cells'); cells.replaceChildren(); cells.hidden = false;
     const nAll = days !== null ? days : rows.length, nOn = day !== null ? day : rows.length;
     for (let i = 0; i < nAll; i++) cells.append(mk('i', i < nOn ? 'on' : ''));
     fill('m-foot', (days !== null && day !== null) ? '칸 하나가 하루예요. ' + days + '칸 가운데 ' + day + '칸이 찼어요.' : '');
-    $('m-box').setAttribute('aria-label', '가짜 돈 연습의 날마다 기록. ' + when(rows[0].date) + ' ' + comma(MONEY.start) + '달러에서 시작해 ' + when(rows[rows.length - 1].date) + ' ' + comma(rows[rows.length - 1].usd) + '달러예요.' + (wd !== null && MONEY.worst >= 0 ? ' 가장 많이 빠졌을 때는 ' + when(rows[MONEY.worst].date) + ' ' + pctText(wd) + '이에요.' : ''));
-    $('sec-money').hidden = false;
-    kbI = rows.length - 1;
+    footNote(''); $('m-link').hidden = false;
+    $('m-box').setAttribute('aria-label', '모의 투자 기록의 날마다 흐름. ' + when(rows[0].date) + ' ' + comma(MONEY.start) + '달러에서 시작해 ' + when(rows[rows.length - 1].date) + ' ' + comma(rows[rows.length - 1].usd) + '달러예요.' + (wd !== null && MONEY.worst >= 0 ? ' 가장 많이 줄었을 때는 ' + when(rows[MONEY.worst].date) + ' ' + pctText(wd) + '이에요.' : ''));
+  }
+  const COUNT_WORDS = { 1: '한 개', 2: '두 개', 3: '세 개', 4: '네 개', 5: '다섯 개', 6: '여섯 개' };
+  function paintReal() {
+    const sum = REAL.sum, rows = REAL.rows, st = realState(), asOf = sum['as_of'], day = num(sum['day']), wd = num(sum['worst_drop_pct']);
+    const big = $('m-pct'), mark = $('m-mark'); mark.replaceChildren(); mark.style.visibility = 'hidden';
+    $('m-cells').hidden = true; $('m-link').hidden = true;
+    if (st === 'wait') {
+      /* 첫 확인 전: 없는 값을 0 으로 적지 않는다 */
+      const nx = sum['next_check'], soon = kstMs(nx) !== null && kstMs(nx) > Date.now();
+      fill('m-day', '시작 전'); fill('m-pct', '아직 없어요'); big.classList.add('is-empty');
+      setTag('todo', '첫 확인을 기다리는 중', true);
+      fill('m-eq', soon ? atWords(nx) + '에 처음으로 사고팔기를 시작해요.' : '첫 확인 기록이 아직 올라오지 않았어요.');
+      stateLine('', '', soon ? '그때부터 수익률이 얼마나 되는지 여기에 보여 드려요. 그 전에는 보여 드릴 숫자가 없어요.' : '첫 기록이 올라오면 수익률이 얼마나 되는지 여기에 보여 드려요.');
+      setChart(false, '아직 그래프에 넣을 기록이 없어요.' + (soon ? '\n' + String(nx).slice(11) + '에 처음 확인하면 첫 점이 생겨요.' : ''));
+      fill('m-foot', ''); footNote(MONEY ? '모의 투자 기록은 왼쪽 탭에서 그대로 보실 수 있어요.' : '');
+      return;
+    }
+    const first = rows.length ? rows[0].at : '', today = first.slice(0, 10) === kstToday();
+    fill('m-day', day !== null ? day + '일째' : '');
+    fill('m-pct', realPct(REAL.tp)); big.classList.remove('is-empty');
+    if (st === 'late') {
+      /* 소식이 안 올 때: 마지막으로 확인한 값으로 내려 적는다 */
+      setTag('warn', '소식이 안 와요', true);
+      fill('m-eq', '마지막으로 확인한 ' + when(asOf) + '의 값이에요.');
+      stateLine('', '', sinceWords(asOf) + ' 새 기록이 오지 않았어요. 지금 수익률이 얼마인지는 계산하지 못했어요.');
+    } else {
+      const from = today ? '오늘 ' + first.slice(11) + '에 ' : (sum['started'] ? when(sum['started']) + '에 ' : '');
+      setTag('wait', '실제 투자', false);
+      fill('m-eq', from + '시작한 뒤로 ' + (REAL.tp > 0 ? '늘어난 몫이에요.' : (REAL.tp < 0 ? '줄어든 몫이에요.' : '달라진 것이 없어요.')));
+      const nx = sum['next_check'], ahead = kstMs(nx) !== null && kstMs(nx) > Date.now();
+      if (st === 'run') stateLine('run', '돌고 있어요', '4시간마다 한 번씩 확인해요.' + (ahead ? ' 다음 확인은 ' + String(nx).slice(11) + '이에요.' : ''));
+      else if (st === 'hold') stateLine('warn', '새 거래를 시작하지 않아요', '이미 시작한 거래는 그대로 두고 새 거래는 시작하지 않아요.');
+      else stateLine('wait', '멈춰 있어요', '지금은 사지도 팔지도 않아요.');
+    }
+    footNote('얼마를 넣었는지, 무엇을 얼마나 사고팔았는지는 공개하지 않아요. 수익률만 보여 드려요.');
+    if (rows.length < 2) { setChart(false, '아직 그래프에 넣을 기록이 없어요.'); fill('m-foot', ''); return; }
+    setChart(true);
+    fill('m-start', atWords(first) + ' 시작 ' + (rows[0].pct === 0 ? '0%' : realPct(rows[0].pct)));
+    if (wd !== null && REAL.worst >= 0) put(mark, '가장 많이 줄었을 때 ' + realPct(wd) + ' · ' + when(rows[REAL.worst].at));
+    fill('m-foot', st === 'late' ? '맨 끝 점은 지금 값이 아니라 마지막으로 확인한 값이에요.'
+      : (today ? '그래프의 점은 4시간마다 하나씩 생겨요. 오늘은 아직 ' + (COUNT_WORDS[rows.length] || rows.length + '개') + '예요.'
+        : '세로는 시작한 날을 0%로 둔 수익률이고, 점은 4시간마다 확인한 기록이에요. 넣거나 뺀 돈은 수익률에 섞이지 않게 계산해요.'));
+    const last = rows[rows.length - 1];
+    $('m-box').setAttribute('aria-label', '실제 투자 수익률의 흐름. ' + when(first) + '에 0%로 시작해 ' + (st === 'late' ? '마지막으로 확인한 ' : '') + when(last.at) + '에 ' + realPct(last.pct) + '예요.' + (wd !== null && REAL.worst >= 0 ? ' 가장 많이 줄었을 때는 ' + when(rows[REAL.worst].at) + ' ' + realPct(wd) + '이에요.' : '') + ' 4시간마다 확인한 기록 ' + rows.length + '개예요.');
+  }
+  /* 돈 칸을 지금 고른 쪽으로 그린다. 둘 다 읽혔을 때만 탭 줄이 보이고, 하나만 읽혔으면 그쪽 이름이 칸 제목이 된다 */
+  function paintMoney() {
+    const sec = $('sec-money'), both = !!(MONEY && REAL);
+    if (!MONEY && !REAL) { sec.hidden = true; return; }
+    if (!cur()) TAB = MONEY ? 'paper' : 'real';
+    $('m-tabs').hidden = !both;
+    const h = $('money-h'); h.textContent = both ? '모의 투자와 실제 투자' : (MONEY ? '모의 투자' : '실제 투자'); h.classList.toggle('rl-sr', both);
+    document.querySelectorAll('#m-tabs [data-money]').forEach((b) => { const on = b.getAttribute('data-money') === TAB; b.setAttribute('aria-selected', String(on)); b.setAttribute('tabindex', on ? '0' : '-1'); });
+    sec.hidden = false;
+    if (TAB === 'real') paintReal(); else paintPaper();
+    kbI = Math.max(0, cur().rows.length - 1);
     drawChart(); restChart();
   }
+  function setTab(t) { TAB = (t === 'real' && REAL) ? 'real' : (MONEY ? 'paper' : 'real'); paintMoney(); }
   (function moneyKeys() {
     const box = $('m-box');
-    box.addEventListener('pointermove', (e) => { if (geo && MONEY) pointAt(nearestIdx(e.clientX)); });
-    box.addEventListener('pointerdown', (e) => { if (geo && MONEY) pointAt(nearestIdx(e.clientX)); });
+    box.addEventListener('pointermove', (e) => { if (geo && cur()) pointAt(nearestIdx(e.clientX)); });
+    box.addEventListener('pointerdown', (e) => { if (geo && cur()) pointAt(nearestIdx(e.clientX)); });
     box.addEventListener('pointerleave', restChart);
     box.addEventListener('blur', restChart);
     box.addEventListener('keydown', (e) => {
-      if (!MONEY || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-      pointAt(Math.max(0, Math.min(MONEY.rows.length - 1, kbI + (e.key === 'ArrowLeft' ? -1 : 1)))); e.preventDefault();
+      if (!geo || !cur() || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      pointAt(Math.max(0, Math.min(cur().rows.length - 1, kbI + (e.key === 'ArrowLeft' ? -1 : 1)))); e.preventDefault();
+    });
+    document.querySelectorAll('#m-tabs [data-money]').forEach((b) => {
+      b.addEventListener('click', () => setTab(b.getAttribute('data-money')));
+      b.addEventListener('keydown', (e) => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; setTab(TAB === 'real' ? 'paper' : 'real'); const on = document.querySelector('#m-tabs [aria-selected="true"]'); if (on) on.focus(); e.preventDefault(); });
     });
   })();
 
-  /* ---------- 5판 · 돌고 있나(공개 자료로 알 수 있는 것만) ---------- */
+  /* ---------- 6판 · 돌고 있나(공개 자료로 알 수 있는 것만) ---------- */
   function drawRun() {
     const errs = arr(obj(HM['지금 확인할 일'])['오류']);
     const days = arr(HM['날마다']).slice().sort((a, b) => String(b['날짜'] || '').localeCompare(String(a['날짜'] || '')));
     const lastDay = days.length ? days[0]['날짜'] : null;
     const rows = [];
-    let say = '';
-    if (MONEY) {
-      const g = dayGap(MONEY.sum['as_of']), fresh = g !== null && g <= 1;
-      if (fresh) { say = '가짜 돈 연습 봇은 돌고 있어요. 진짜 돈은 아직 안 켰어요.'; rows.push(['가짜 돈 연습 봇', 'run', '돌고 있음', '밤 9시마다 기록을 남겨요. 마지막 기록은 ' + when(MONEY.sum['as_of']) + '이에요.']); }
-      else { say = '가짜 돈 연습 기록이 ' + when(MONEY.sum['as_of']) + '에 멈춰 있어요.'; rows.push(['가짜 돈 연습 봇', 'warn', '멈춰 있음', '마지막 기록이 ' + when(MONEY.sum['as_of']) + '이에요.']); }
-      rows.push(['진짜 돈', 'wait', '안 켬', '이 봇은 진짜 돈으로 돌린 적이 아직 없어요.']);
+    let say = '', paperOk = false, realSay = '';
+    /* 실제 투자 봇: 파일을 못 읽었으면 이 줄도, 실제 투자 이야기도 없다 */
+    if (REAL) {
+      const st = realState(), asOf = REAL.sum['as_of'], nx = REAL.sum['next_check'];
+      if (st === 'run') rows.push(['실제 투자 봇', 'run', '돌고 있어요', '4시간마다 한 번씩 확인해요. 마지막 확인은 ' + when(asOf) + '이에요.']);
+      else if (st === 'hold') { rows.push(['실제 투자 봇', 'warn', '새 거래를 시작하지 않아요', '이미 시작한 거래는 그대로 두고 새 거래는 시작하지 않아요.']); realSay = '실제 투자 봇은 새 거래를 시작하지 않고 있어요.'; }
+      else if (st === 'off') { rows.push(['실제 투자 봇', 'wait', '멈춰 있어요', '지금은 사지도 팔지도 않아요.']); realSay = '실제 투자 봇은 멈춰 있어요.'; }
+      else if (st === 'wait') { rows.push(['실제 투자 봇', 'wait', '첫 확인을 기다리는 중', (kstMs(nx) !== null && kstMs(nx) > Date.now()) ? '첫 확인은 ' + atWords(nx) + '이에요.' : '']); realSay = '실제 투자 봇은 첫 확인을 기다리고 있어요.'; }
+      else { rows.push(['실제 투자 봇', 'warn', '소식이 안 와요', '마지막 확인은 ' + when(asOf) + '이었고 ' + sinceWords(asOf) + ' 소식이 없어요.']); realSay = '실제 투자 봇은 소식이 안 와요.'; }
     }
+    if (MONEY) {
+      const g = dayGap(MONEY.sum['as_of']);
+      paperOk = g !== null && g <= 1;
+      if (paperOk) rows.push(['모의 투자 봇', 'run', '돌고 있어요', '밤 9시마다 기록을 남겨요. 마지막 기록은 ' + when(MONEY.sum['as_of']) + '이에요.']);
+      else rows.push(['모의 투자 봇', 'warn', '멈춰 있어요', '마지막 기록이 ' + when(MONEY.sum['as_of']) + '이에요.']);
+      const paperSay = paperOk ? '모의 투자 봇은 돌고 있어요.' : '모의 투자 기록이 ' + when(MONEY.sum['as_of']) + '에 멈춰 있어요.';
+      if (REAL && paperOk && !realSay) say = '모의 투자와 실제 투자 모두 정상으로 돌고 있어요.';
+      else say = paperSay + (REAL ? ' ' + (realSay || '실제 투자 봇은 돌고 있어요.') : '');
+    } else if (REAL) say = realSay || '실제 투자 봇은 돌고 있어요.';
     if (lastDay) {
       const g = dayGap(lastDay), fresh = g !== null && g <= 1;
       rows.push(['매일 글 모으기', fresh ? 'run' : 'wait', fresh ? '돌았음' : '마지막 기록', '마지막으로 모은 날은 ' + when(lastDay) + '이에요.']);
@@ -1284,8 +1420,10 @@ body{margin:0;background:var(--bg);color:var(--ink)}
     steps.forEach((s) => { const li = mk('li', s.k === 'run' ? 'is-now' : (s.k === 'done' ? 'is-done' : null)); li.append(mk('b', null, s.no), mk('span', null, s.name || '—')); ol.append(li); });
     const on = steps.filter((s) => s.k === 'run');
     fill('g-steps-cap', !steps.length ? '' : (on.length ? '단계 ' + steps.length + '개 가운데 형광으로 칠한 곳이 지금 하는 단계예요. 끝난 단계는 먹색이에요.' : '단계 ' + steps.length + '개 가운데 지금 하는 단계가 없어요.'));
-    const dd = arr(HM['날마다']).slice().sort((a, b) => String(a['날짜'] || '').localeCompare(String(b['날짜'] || '')));
-    $('g-days-wrap').hidden = !dd.length;
+    /* 막대는 가까운 9일만 그린다(폰에서 날짜가 두 줄로 접히지 않게). 자료는 그대로 다 싣고, 아래 '날마다' 목록이 전체를 쓴다 */
+    const DAYS_SHOWN = 9;
+    const ddAll = arr(HM['날마다']).slice().sort((a, b) => String(a['날짜'] || '').localeCompare(String(b['날짜'] || ''))), dd = ddAll.slice(-DAYS_SHOWN);
+    $('g-days-wrap').hidden = !dd.length; $('g-days-cut').hidden = ddAll.length <= DAYS_SHOWN;
     if (dd.length) {
       const g = $('g-days'), xs = $('g-days-x'); g.replaceChildren(); xs.replaceChildren();
       const cols = 'repeat(' + dd.length + ',minmax(0,1fr))';
@@ -1297,12 +1435,12 @@ body{margin:0;background:var(--bg);color:var(--ink)}
         col.append(mk('b', null, n), bar); g.append(col);
         xs.append(mk('span', null, shortDate(d['날짜'])));
       });
-      g.setAttribute('aria-label', '날마다 모은 글 수: ' + dd.map((d) => when(d['날짜']) + ' ' + (num(d['모은 글']) || 0) + '편').join(', '));
+      g.setAttribute('aria-label', '날마다 모은 글 수: ' + dd.map((d) => when(d['날짜']) + ' ' + (num(d['모은 글']) || 0) + '편').join(', ') + (ddAll.length > DAYS_SHOWN ? '. 가까운 9일만 그렸어요.' : ''));
     }
   }
 
   function drawHome() {
-    fill('t-line', B['한줄']); fill('t-asof', when(B['기준시각']) || '—'); fill('t-note', B['알림']); fill('t-mask', B['가림 표시']); fill('f-mask', B['가림 표시']);
+    fill('t-line', B['한줄']); fill('t-asof', when(B['기준시각']) || '—'); fill('t-note', B['알림']); fill('t-note2', B['알림 둘째 줄']); fill('t-mask', B['가림 표시']); fill('f-mask', B['가림 표시']);
     const sum = obj(IN['요약']), list = items(), drops = arr(CA['떨어뜨린 것']), cands = arr(CA['후보']), flow = arr(B['흐름']);
     const kw = words('분류 보이는 말'), gw = words('걸린 문 보이는 말');
     const count = (k) => num(sum[k]) !== null ? num(sum[k]) : list.filter((g) => String(g['분류'] || '분류 없음') === k).length;
@@ -1712,7 +1850,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
   window.addEventListener('resize', () => {
     const w = wide();
     if (w !== wasWide && !$('app').classList.contains('is-wait')) { wasWide = w; drawHome(); drawSources(); drawLog(); }
-    clearTimeout(rz); rz = setTimeout(() => { if (MONEY) { drawChart(); restChart(); } }, 120);
+    clearTimeout(rz); rz = setTimeout(() => { if (cur()) { drawChart(); restChart(); } }, 120);
   });
 
   /* ---------- 자료 읽기 ---------- */
@@ -1720,16 +1858,37 @@ body{margin:0;background:var(--bg);color:var(--ink)}
     try { const r = await fetch(name, { cache: 'no-cache' }); if (!r.ok) throw new Error(name + ' ' + r.status); return obj(await r.json()); }
     catch (e) { if (must) throw e; return {}; }
   }
-  /* 가짜 돈 연습: 같은 주소 아래의 문로그 공개 파일 둘. 하나라도 못 읽으면 그 칸은 통째로 안 보인다 */
-  async function loadMoney() {
-    MONEY = null; $('sec-money').hidden = true;
+  /* 모의 투자: 같은 주소 아래의 문로그 공개 파일 둘. 하나라도 못 읽으면 모의 투자 쪽은 안 보인다 */
+  async function loadPaper() {
     try {
       const got = await Promise.all(MONEY_FILES.map((f) => fetch(f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
       const sum = obj(got[0]);
       const rows = arr(obj(got[1])['rows']).map((r) => ({ date: String(obj(r)['date'] || ''), usd: num(obj(r)['usd']) })).filter((r) => r.date && r.usd !== null);
       if (rows.length < 2 || num(sum['total_pct']) === null) return;
-      drawMoney(sum, rows);
-    } catch (e) { /* 못 읽으면 가짜 돈 칸은 안 보이고 나머지는 그대로 */ }
+      MONEY = { sum: sum, rows: rows, start: num(sum['start_usd']) !== null ? num(sum['start_usd']) : rows[0].usd, worst: worstIdx(rows) };
+    } catch (e) { /* 못 읽으면 모의 투자 쪽은 안 보이고 나머지는 그대로 */ }
+  }
+  /* 실제 투자: 같은 폴더의 파일 둘(수익률과 때뿐). 못 읽거나 기준 시각이 없으면 탭 줄째로 안 보이고 모의 투자만 그린다 */
+  async function loadReal() {
+    try {
+      const got = await Promise.all(REAL_FILES.map((f) => fetch(f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
+      const sum = obj(got[0]);
+      if (kstMs(sum['as_of']) === null) return;
+      const rows = arr(obj(got[1])['rows']).map((r) => ({ at: String(obj(r)['at'] || ''), pct: num(obj(r)['pct']) })).filter((r) => kstMs(r.at) !== null && r.pct !== null);
+      const tp = num(sum['total_pct']);
+      /* 큰 숫자와 그래프 끝이 다르면 어느 쪽도 믿지 않는다 */
+      if (tp !== null && (!rows.length || rows[rows.length - 1].pct !== tp)) return;
+      if (tp === null && rows.length) return;
+      const wd = num(sum['worst_drop_pct']), wi = rows.findIndex((r) => r.at === sum['worst_at']);
+      REAL = { sum: sum, rows: rows, tp: tp, state: REAL_STATES.indexOf(sum['state']) >= 0 ? sum['state'] : 'late', worst: (wd !== null && rows.length > 3) ? wi : -1 };
+    } catch (e) { /* 못 읽으면 실제 투자 쪽은 안 보이고 나머지는 그대로 */ }
+  }
+  async function loadMoney() {
+    MONEY = null; REAL = null; $('sec-money').hidden = true;
+    await Promise.all([loadPaper(), loadReal()]);
+    /* 처음 열리는 쪽은 모의 투자. 주소 끝이 #real 이면 실제 투자 */
+    TAB = (String(location.hash || '') === '#real' && REAL) ? 'real' : 'paper';
+    paintMoney();
   }
   async function load() {
     const box = $('load'), retry = $('retry'); box.hidden = false; retry.hidden = true; $('load-text').textContent = '자료를 불러오는 중이에요.';
