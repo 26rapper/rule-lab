@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-07 17:00",
+ "as_of": "2026-12-07 21:00",
  "as_of_date": "2026-12-07",
  "started": "2026-12-04",
  "day": 4,
- "total_pct": -11.4,
- "today_pct": -2.3,
+ "total_pct": -11.0,
+ "today_pct": -1.9,
  "worst_drop_pct": -12.9,
  "worst_at": "2026-12-06 01:00",
  "state": "run",
- "next_check": "2026-12-07 21:00",
- "points": 22
+ "next_check": "2026-12-08 01:00",
+ "points": 23
 }
